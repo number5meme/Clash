@@ -40,154 +40,154 @@ geox-url:
 
 # 4. 代理节点
 # 仓库版不含真实节点或凭据；以下地址、端口、UUID、SNI、密钥和路径均为示例。
-# 使用时把 proxies: [] 改成 proxies:，填好需要的节点，再取消对应整段的注释。
+# 使用前逐项替换占位值；不要把自己的 UUID 或其他凭据提交到公开仓库。
 # IPv6 地址保留英文引号，不加方括号。节点名要与下方策略组的筛选条件一致。
 # Mihomo 用 client-fingerprint: chrome；REALITY 的 ML-KEM 由 support-x25519mlkem768 单独控制。
-proxies: []
+proxies:
 
 # DMIT
   # VLESS + TCP + REALITY + Vision
-  # - name: DMIT Vision IPv4
-  #   type: "vless"
-  #   server: "192.0.2.10"
-  #   port: 443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "tcp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   flow: "xtls-rprx-vision"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+  - name: DMIT Vision IPv4
+    type: "vless"
+    server: "192.0.2.10"
+    port: 443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
 
   # VLESS + TCP + REALITY + Vision
-  # - name: DMIT Vision IPv6
-  #   type: "vless"
-  #   server: "2001:db8::10"
-  #   port: 443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "tcp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   flow: "xtls-rprx-vision"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+  - name: DMIT Vision IPv6
+    type: "vless"
+    server: "2001:db8::10"
+    port: 443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
 
   # VLESS + XHTTP + REALITY（不填 flow；mode 和 path 与实际入站配套）
-  # - name: DMIT XHTTP IPv4
-  #   type: "vless"
-  #   server: "192.0.2.10"
-  #   port: 8443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "xhttp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
-  #   xhttp-opts:
-  #     mode: "auto"
-  #     path: "/"
+  - name: DMIT XHTTP IPv4
+    type: "vless"
+    server: "192.0.2.10"
+    port: 8443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+    xhttp-opts:
+      mode: "auto"
+      path: "/"
 
   # VLESS + XHTTP + REALITY（不填 flow；mode 和 path 与实际入站配套）
-  # - name: DMIT XHTTP IPv6
-  #   type: "vless"
-  #   server: "2001:db8::10"
-  #   port: 8443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "xhttp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
-  #   xhttp-opts:
-  #     mode: "auto"
-  #     path: "/"
+  - name: DMIT XHTTP IPv6
+    type: "vless"
+    server: "2001:db8::10"
+    port: 8443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+    xhttp-opts:
+      mode: "auto"
+      path: "/"
 
   # VLESS + XHTTP + CDN（普通 TLS；server 为 CDN 入口，servername / host 为自己的 CDN 域名）
-  # - name: DMIT CDN
-  #   type: "vless"
-  #   server: "dmit-edge.example.com"
-  #   port: 2053
-  #   uuid: "替换为自己的 UUID"
-  #   network: "xhttp"
-  #   tls: true
-  #   udp: true
-  #   servername: "dmit-cdn.example.com"
-  #   client-fingerprint: "chrome"
-  #   alpn: ["h2"]
-  #   xhttp-opts:
-  #     mode: "packet-up"
-  #     path: "/"
-  #     host: "dmit-cdn.example.com"
+  - name: DMIT CDN
+    type: "vless"
+    server: "dmit-edge.example.com"
+    port: 2053
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "dmit-cdn.example.com"
+    client-fingerprint: "chrome"
+    alpn: ["h2"]
+    xhttp-opts:
+      mode: "packet-up"
+      path: "/"
+      host: "dmit-cdn.example.com"
 
 # RakSmart
   # VLESS + TCP + REALITY + Vision
-  # - name: RakSmart Vision
-  #   type: "vless"
-  #   server: "192.0.2.20"
-  #   port: 443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "tcp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   flow: "xtls-rprx-vision"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+  - name: RakSmart Vision
+    type: "vless"
+    server: "192.0.2.20"
+    port: 443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "tcp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    flow: "xtls-rprx-vision"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
 
   # VLESS + XHTTP + REALITY（不填 flow；mode 和 path 与实际入站配套）
-  # - name: RakSmart XHTTP
-  #   type: "vless"
-  #   server: "192.0.2.20"
-  #   port: 8443
-  #   uuid: "替换为自己的 UUID"
-  #   network: "xhttp"
-  #   tls: true
-  #   udp: true
-  #   servername: "reality.example.com"
-  #   client-fingerprint: "chrome"
-  #   reality-opts:
-  #     public-key: "替换为服务端 REALITY 公钥"
-  #     short-id: "替换为服务端 Short ID"
-  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
-  #   xhttp-opts:
-  #     mode: "auto"
-  #     path: "/"
+  - name: RakSmart XHTTP
+    type: "vless"
+    server: "192.0.2.20"
+    port: 8443
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "reality.example.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE"
+      short-id: "0123456789abcdef"
+      support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
+    xhttp-opts:
+      mode: "auto"
+      path: "/"
 
   # VLESS + XHTTP + CDN（普通 TLS；server 为 CDN 入口，servername / host 为自己的 CDN 域名）
-  # - name: RakSmart CDN
-  #   type: "vless"
-  #   server: "raksmart-edge.example.com"
-  #   port: 2053
-  #   uuid: "替换为自己的 UUID"
-  #   network: "xhttp"
-  #   tls: true
-  #   udp: true
-  #   servername: "raksmart-cdn.example.com"
-  #   client-fingerprint: "chrome"
-  #   alpn: ["h2"]
-  #   xhttp-opts:
-  #     mode: "packet-up"
-  #     path: "/"
-  #     host: "raksmart-cdn.example.com"
+  - name: RakSmart CDN
+    type: "vless"
+    server: "raksmart-edge.example.com"
+    port: 2053
+    uuid: "00000000-0000-4000-8000-000000000001"
+    network: "xhttp"
+    tls: true
+    udp: true
+    servername: "raksmart-cdn.example.com"
+    client-fingerprint: "chrome"
+    alpn: ["h2"]
+    xhttp-opts:
+      mode: "packet-up"
+      path: "/"
+      host: "raksmart-cdn.example.com"
 
 # 5. 策略组
 # 没有导入节点时，空组不回落到 DIRECT。
