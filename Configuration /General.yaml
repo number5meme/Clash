@@ -9,7 +9,7 @@ redir-port: 7893
 tproxy-port: 7894
 
 # 2. 允许局域网 & IPv6
-allow-lan: true # 允许其他设备通过 Clash 的代理端口访问互联网
+allow-lan: false # 仅限本机使用
 ipv6: true # 内核接受 IPv6 流量
 mode: rule # 运行模式 rule/global/direct,暂不支持 script
 log-level: info # 日志等级 debug/info/warning/error/silent
@@ -31,27 +31,138 @@ geodata-loader: standard
 geo-auto-update: true
 geo-update-interval: 24
 find-process-mode: strict
-global-client-fingerprint: chrome # 全局 TLS 指纹,优先低于 proxy 内的 client-fingerprint
 
 geox-url:
   # geoip: 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat'
   # geosite: 'https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat'
-  mmdb: 'https://geodata.kelee.one/Country-Masaiki.mmdb'
+  mmdb: 'https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb'
   asn: 'https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb'
 
 # 4. 代理节点
+# 仓库版不含实际节点。使用时把 proxies: [] 改成 proxies:，
+# 填好下面对应示例后，取消该整段节点的注释。添加 IPv6 节点时，地址请加引号。
+# 名称匹配：DMIT Vision IPv4/IPv6、DMIT XHTTP IPv4/IPv6、DMIT CDN Edge、
+# RakSmart Vision、RakSmart XHTTP、RakSmart CDN Edge。
+# Mihomo 使用 client-fingerprint: chrome，不使用 Loon 的 chrome147 固定指纹写法。
+proxies: []
+
+  # VLESS + TCP + REALITY + Vision
+  # - name: DMIT Vision IPv4
+  #   type: "vless"
+  #   server: "vps.example.com"
+  #   port: 443
+  #   uuid: "替换为自己的 UUID"
+  #   network: "tcp"
+  #   tls: true
+  #   udp: true
+  #   servername: "reality.example.com"
+  #   client-fingerprint: "chrome"
+  #   flow: "xtls-rprx-vision"
+  #   reality-opts:
+  #     public-key: "替换为服务端 REALITY 公钥"
+  #     short-id: "替换为服务端 Short ID"
+
+  # VLESS + XHTTP + REALITY（不填 flow；mode 和 path 与实际入站配套）
+  # - name: DMIT XHTTP IPv4
+  #   type: "vless"
+  #   server: "vps.example.com"
+  #   port: 8443
+  #   uuid: "替换为自己的 UUID"
+  #   network: "xhttp"
+  #   tls: true
+  #   udp: true
+  #   servername: "reality.example.com"
+  #   client-fingerprint: "chrome"
+  #   reality-opts:
+  #     public-key: "替换为服务端 REALITY 公钥"
+  #     short-id: "替换为服务端 Short ID"
+  #   xhttp-opts:
+  #     mode: "auto"
+  #     path: "/"
+
+  # VLESS + XHTTP + CDN（普通 TLS；server 为 CDN 入口，servername / host 为自己的 CDN 域名）
+  # - name: DMIT CDN Edge
+  #   type: "vless"
+  #   server: "edge.example.com"
+  #   port: 2053
+  #   uuid: "替换为自己的 UUID"
+  #   network: "xhttp"
+  #   tls: true
+  #   udp: true
+  #   servername: "cdn.example.com"
+  #   client-fingerprint: "chrome"
+  #   alpn: ["h2"]
+  #   xhttp-opts:
+  #     mode: "packet-up"
+  #     path: "/"
+  #     host: "cdn.example.com"
 
 # 5. 策略组
-      
+# 没有导入节点时，空组不回落到 DIRECT。
+proxy-groups:
+  - name: Manual
+    type: select
+    proxies: [Auto, DMIT, RakSmart]
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
+
+  - name: Auto
+    type: fallback
+    proxies: [DMIT, DMIT CDN, RakSmart, RakSmart CDN]
+    url: &ProxyTestURL https://cp.cloudflare.com/generate_204
+    interval: 300
+    timeout: 3000
+    expected-status: 204
+    icon: https://raw.githubusercontent.com/shindgewongxj/WHATSINStash/main/icon/fallback.png
+
+  - name: DMIT
+    type: url-test
+    include-all-proxies: true
+    filter: '^DMIT (Vision|XHTTP) IPv[46]$'
+    empty-fallback: REJECT
+    url: *ProxyTestURL
+    interval: 300
+    timeout: 3000
+    expected-status: 204
+    tolerance: 30
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
+
+  - name: RakSmart
+    type: url-test
+    include-all-proxies: true
+    filter: '^RakSmart (Vision|XHTTP)$'
+    empty-fallback: REJECT
+    url: *ProxyTestURL
+    interval: 300
+    timeout: 3000
+    expected-status: 204
+    tolerance: 50
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
+
+  # CDN 节点独立成组，不参加各服务商的 Vision/XHTTP 测速竞争。
+  - name: DMIT CDN
+    type: select
+    include-all-proxies: true
+    filter: '^DMIT CDN Edge$'
+    empty-fallback: REJECT
+
+  - name: RakSmart CDN
+    type: select
+    include-all-proxies: true
+    filter: '^RakSmart CDN Edge$'
+    empty-fallback: REJECT
+
 # 6. DNS 设置
 dns:
   enable: true # 如为 false,则使用系统 DNS 解析
-  listen: 0.0.0.0:53
+  listen: 127.0.0.1:53
   ipv6: true # false 将返回 AAAA 的空结果
-  prefer-h3: true # 是否开启DOH的http/3
+  prefer-h3: false # Mihomo 不建议与 respect-rules 一起开启
   respect-rules: true # dns 连接遵守路由规则,需配置 proxy-server-nameserver
+  proxy-server-nameserver: # 节点服务器域名独立解析，避免 DNS 与代理互相依赖
+    - 223.5.5.5
+    - 119.29.29.29
   enhanced-mode: fake-ip # DNS 处理模式 redir-host/fake-ip
-  fake-ip-range: 28.0.0.1/8 # fakeip下的IP段设置, tun网卡的默认ip也使用此值
+  fake-ip-range: 198.18.0.1/16 # fakeip下的IP段设置, tun网卡的默认ip也使用此值
   fake-ip-filter: #fakeip过滤,以下地址不会下发fakeip映射用于连接
     - "*.lan"
     - "*.localhost"  
@@ -102,7 +213,7 @@ listeners:
   - name: socks5-in-1
     type: socks
     port: 10808
-    listen: 0.0.0.0
+    listen: 127.0.0.1
     udp: true
     proxy: DIRECT
 
@@ -112,42 +223,42 @@ RuleProviders: &RuleProviders {type: http, behavior: classical, interval: 86400,
 
 rule-providers:
   LAN:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://kelee.one/Tool/Clash/Rule/LAN_SPLITTER.yaml'
     path: './rules/Lan.yaml'
 
   Direct:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://kelee.one/Tool/Clash/Rule/Direct.yaml'
     path: './rules/Direct.yaml'
 
   Proxy:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://kelee.one/Tool/Clash/Rule/Proxy.yaml'
     path: './rules/Proxy.yaml'
 
   Game:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://kelee.one/Tool/Clash/Rule/Game.yaml'
     path: './rules/Game.yaml'
 
   Steam:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://rule.kelee.one/Clash/Steam.yaml'
     path: './rules/Steam.yaml'
 
   Microsoft:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://rule.kelee.one/Clash/Microsoft.yaml'
     path: './rules/Microsoft.yaml'
 
   Google:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://rule.kelee.one/Clash/Google.yaml'
     path: './rules/Google.yaml'
 
   ESET_China:
-      <<: *RuleProviders
+    <<: *RuleProviders
     url: 'https://kelee.one/Tool/Clash/Rule/ESET_China.yaml'
     path: './rules/ESET_China.yaml'
   
@@ -158,36 +269,25 @@ rule-providers:
 
   site_webrtc:
     type: inline
-    behavior: domain
+    behavior: classical
     payload:
-      - '+.stun.*'
-      - '+.stun*.*'
-      - '+.stun.*.*'
-      - '+.stun*.*.*'
-      - '+.stun.*.*.*'
-      - '+.stun*.*.*.*'
-      - '+.turn.*'
-      - '+.turn*.*'
-      - '+.turn.*.*'
-      - '+.turn*.*.*'
-      - '+.turn.*.*.*'
-      - '+.turn*.*.*.*'
-      - 'fwa.lifesizecloud.com'
-      - 'hw-v2-web-player-tracker.biliapi.net'
-      - 'iphone-stun.strato-iphone.de'
-      - 'ipv4.am.i.mullvad.net'
-      - 'ipv6.am.i.mullvad.net'
-      - 'meet-jit-si-turnrelay.jitsi.net'
-      - 'numb.viagenie'
-      - 'relay.webwormhole.io'
-      - 's1.taraba.net'
-      - 's1.voipstation.jp'
-      - 's2.taraba.net'
-      - 's2.voipstation.jp'
+      - 'DOMAIN-REGEX,(?i)^(?:[^.]+\.)*(?:stun|turn)[^.]*\.[^.]+(?:\.[^.]+)?(?:\.[^.]+)?$'
+      - 'DOMAIN,fwa.lifesizecloud.com'
+      - 'DOMAIN,hw-v2-web-player-tracker.biliapi.net'
+      - 'DOMAIN,iphone-stun.strato-iphone.de'
+      - 'DOMAIN,ipv4.am.i.mullvad.net'
+      - 'DOMAIN,ipv6.am.i.mullvad.net'
+      - 'DOMAIN,meet-jit-si-turnrelay.jitsi.net'
+      - 'DOMAIN,numb.viagenie'
+      - 'DOMAIN,relay.webwormhole.io'
+      - 'DOMAIN,s1.taraba.net'
+      - 'DOMAIN,s1.voipstation.jp'
+      - 'DOMAIN,s2.taraba.net'
+      - 'DOMAIN,s2.voipstation.jp'
 
   ip_webrtc:
     type: inline
-    behavior: domain
+    behavior: ipcidr
     payload:
       - '124.64.206.224/32'
       - '23.21.150.121/32'
@@ -195,16 +295,18 @@ rule-providers:
       
 # 11. 规则
 rules:
+  - AND,((NETWORK,udp),(RULE-SET,site_webrtc)),REJECT
+  - AND,((NETWORK,udp),(RULE-SET,ip_webrtc,no-resolve)),REJECT
   - RULE-SET, LAN, DIRECT
   - RULE-SET, Direct, DIRECT
   - RULE-SET, Game, DIRECT
   - RULE-SET, ESET_China, DIRECT
 
-  - RULE-SET, Steam, Game
-  - RULE-SET, Microsoft, Microsoft
-  - RULE-SET, Google, Global
-  - RULE-SET, AI, Global
-  - RULE-SET, Proxy, Global
+  - RULE-SET, Steam, Manual
+  - RULE-SET, Microsoft, Manual
+  - RULE-SET, Google, Manual
+  - RULE-SET, AI, Manual
+  - RULE-SET, Proxy, Manual
 
   - GEOIP, CN, DIRECT
-  - MATCH, Global
+  - MATCH, Manual
