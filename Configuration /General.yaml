@@ -108,7 +108,7 @@ proxies:
       mode: "auto"
       path: "/"
 
-  - name: DMIT CDN
+  - name: DMIT Cloudflare
     type: "vless"
     server: "dmit-edge.example.com"
     port: 2053
@@ -158,7 +158,7 @@ proxies:
       mode: "auto"
       path: "/"
 
-  - name: RakSmart CDN
+  - name: RakSmart Cloudflare
     type: "vless"
     server: "raksmart-edge.example.com"
     port: 2053
@@ -184,7 +184,7 @@ proxy-groups:
 
   - name: Auto
     type: fallback
-    proxies: [DMIT, CDN DMIT, RakSmart, CDN RakSmart]
+    proxies: [DMIT, DMIT CDN, RakSmart, RakSmart CDN]
     url: &ProxyTestURL https://cp.cloudflare.com/generate_204
     interval: 300
     timeout: 3000
@@ -217,18 +217,18 @@ proxy-groups:
 
   # CDN 节点独立成组，不参加各服务商的 Vision/XHTTP 测速竞争。
   # 组名与节点名不能重复；只在 Auto 中使用这两个组。
-  - name: CDN DMIT
+  - name: DMIT CDN
     type: select
     hidden: true
     include-all-proxies: true
-    filter: '^DMIT CDN$'
+    filter: '^DMIT Cloudflare$'
     empty-fallback: REJECT
 
-  - name: CDN RakSmart
+  - name: RakSmart CDN
     type: select
     hidden: true
     include-all-proxies: true
-    filter: '^RakSmart CDN$'
+    filter: '^RakSmart Cloudflare$'
     empty-fallback: REJECT
 
 # 6. DNS 设置
