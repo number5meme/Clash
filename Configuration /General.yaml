@@ -399,6 +399,9 @@ rules:
   - DOMAIN-SUFFIX, googleapis.cn, REJECT
   - AND,((NETWORK,udp),(RULE-SET,site_webrtc)),REJECT
   - AND,((NETWORK,udp),(RULE-SET,ip_webrtc,no-resolve)),REJECT
+  - RULE-SET, ChinaMax_Domain, DIRECT
+  - RULE-SET, ChinaMax, DIRECT
+  - RULE-SET, ChinaMax_IP, DIRECT,no-resolve
   - RULE-SET, LAN, DIRECT
   - RULE-SET, Direct, DIRECT
   - RULE-SET, Game, DIRECT
@@ -410,8 +413,5 @@ rules:
   - RULE-SET, AI, Manual
   - RULE-SET, Proxy, Manual
 
-  - RULE-SET, ChinaMax_Domain, DIRECT
-  - RULE-SET, ChinaMax, DIRECT
-  - RULE-SET, ChinaMax_IP, DIRECT,no-resolve
   - GEOIP, CN, DIRECT
   - MATCH, Manual
