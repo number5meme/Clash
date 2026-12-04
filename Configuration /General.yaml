@@ -87,6 +87,8 @@ proxies:
       short-id: "0123456789abcdef"
       support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
     xhttp-opts:
+      reuse-settings:
+        max-concurrency: "250"
       mode: "auto"
       path: "/"
 
@@ -105,6 +107,8 @@ proxies:
       short-id: "0123456789abcdef"
       support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
     xhttp-opts:
+      reuse-settings:
+        max-concurrency: "250"
       mode: "auto"
       path: "/"
 
@@ -120,6 +124,8 @@ proxies:
     client-fingerprint: "chrome"
     alpn: ["h2"]
     xhttp-opts:
+      reuse-settings:
+        max-concurrency: "250"
       mode: "packet-up"
       path: "/"
       host: "dmit-cdn.example.com"
@@ -155,6 +161,8 @@ proxies:
       short-id: "0123456789abcdef"
       support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
     xhttp-opts:
+      reuse-settings:
+        max-concurrency: "250"
       mode: "auto"
       path: "/"
 
@@ -170,6 +178,8 @@ proxies:
     client-fingerprint: "chrome"
     alpn: ["h2"]
     xhttp-opts:
+      reuse-settings:
+        max-concurrency: "250"
       mode: "packet-up"
       path: "/"
       host: "raksmart-cdn.example.com"
