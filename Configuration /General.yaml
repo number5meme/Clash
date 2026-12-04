@@ -365,6 +365,23 @@ rule-providers:
     url: 'https://ddgksf2013.top/filter/Ai.yaml'
     path: './rules/AI-ddgksf.yaml'
 
+  ChinaMax:
+    <<: *RuleProviders
+    url: 'https://raw.githubusercontent.com/number5meme/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax.yaml'
+    path: './rules/ChinaMax.yaml'
+
+  ChinaMax_Domain:
+    <<: *RuleProviders
+    behavior: domain
+    url: 'https://raw.githubusercontent.com/number5meme/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml'
+    path: './rules/ChinaMax_Domain.yaml'
+
+  ChinaMax_IP:
+    <<: *RuleProviders
+    behavior: ipcidr
+    url: 'https://raw.githubusercontent.com/number5meme/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_IP.yaml'
+    path: './rules/ChinaMax_IP.yaml'
+
   site_webrtc:
     type: inline
     behavior: classical
@@ -393,6 +410,8 @@ rule-providers:
 
 # 11. 规则
 rules:
+  - DOMAIN-SUFFIX, google.cn, REJECT
+  - DOMAIN-SUFFIX, googleapis.cn, REJECT
   - AND,((NETWORK,udp),(RULE-SET,site_webrtc)),REJECT
   - AND,((NETWORK,udp),(RULE-SET,ip_webrtc,no-resolve)),REJECT
   - RULE-SET, LAN, DIRECT
@@ -406,5 +425,8 @@ rules:
   - RULE-SET, AI, Manual
   - RULE-SET, Proxy, Manual
 
+  - RULE-SET, ChinaMax_Domain, DIRECT
+  - RULE-SET, ChinaMax, DIRECT
+  - RULE-SET, ChinaMax_IP, DIRECT,no-resolve
   - GEOIP, CN, DIRECT
   - MATCH, Manual
