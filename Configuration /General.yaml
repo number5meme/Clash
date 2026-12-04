@@ -356,8 +356,8 @@ rule-providers:
   
   AI:
     <<: *RuleProviders
-    url: 'https://raw.githubusercontent.com/number5meme/Clash/refs/heads/main/AI.yaml'
-    path: './rules/AI.yaml'
+    url: 'https://ddgksf2013.top/filter/Ai.yaml'
+    path: './rules/AI-ddgksf.yaml'
 
   site_webrtc:
     type: inline

@@ -6,4 +6,4 @@
 
 可莉 https://github.com/luestr/ProxyResource/tree/main/Tool/Clash/Config
 
-墨鱼 https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml
+墨鱼 https://ddgksf2013.top/filter/Ai.yaml
