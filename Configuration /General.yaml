@@ -61,6 +61,7 @@ proxies: []
   #   reality-opts:
   #     public-key: "替换为服务端 REALITY 公钥"
   #     short-id: "替换为服务端 Short ID"
+  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
 
   # VLESS + XHTTP + REALITY（不填 flow；mode 和 path 与实际入站配套）
   # - name: DMIT XHTTP IPv4
@@ -76,6 +77,7 @@ proxies: []
   #   reality-opts:
   #     public-key: "替换为服务端 REALITY 公钥"
   #     short-id: "替换为服务端 Short ID"
+  #     support-x25519mlkem768: true # REALITY 混合后量子密钥交换，需对端支持
   #   xhttp-opts:
   #     mode: "auto"
   #     path: "/"
