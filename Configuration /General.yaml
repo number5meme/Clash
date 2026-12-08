@@ -423,11 +423,11 @@ rules:
   - RULE-SET, Game, DIRECT
   - RULE-SET, ESET_China, DIRECT
 
-  - RULE-SET, Steam, Manual
-  - RULE-SET, Microsoft, Manual
-  - RULE-SET, Google, Manual
-  - RULE-SET, AI, Manual
-  - RULE-SET, Proxy, Manual
+  - RULE-SET, Steam, Main
+  - RULE-SET, Microsoft, Main
+  - RULE-SET, Google, Main
+  - RULE-SET, AI, Main
+  - RULE-SET, Proxy, Main
 
   - GEOIP, CN, DIRECT
-  - MATCH, Manual
+  - MATCH, Main
