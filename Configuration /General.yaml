@@ -187,9 +187,16 @@ proxies:
 # 5. 策略组
 # 没有导入节点时，空组不回落到 DIRECT。
 proxy-groups:
+  - name: Main
+    type: select
+    proxies: [Auto, Manual]
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+
   - name: Manual
     type: select
-    proxies: [Auto, DMIT, RakSmart]
+    proxies:
+      - DMIT Vision IPv4
+      - RakSmart Vision
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
 
   - name: Auto
@@ -199,7 +206,7 @@ proxy-groups:
     interval: 300
     timeout: 3000
     expected-status: 204
-    icon: https://raw.githubusercontent.com/shindgewongxj/WHATSINStash/main/icon/fallback.png
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
 
   - name: DMIT
     type: url-test
@@ -211,7 +218,7 @@ proxy-groups:
     timeout: 3000
     expected-status: 204
     tolerance: 30
-    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
 
   - name: RakSmart
     type: url-test
@@ -223,7 +230,7 @@ proxy-groups:
     timeout: 3000
     expected-status: 204
     tolerance: 50
-    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Auto.png
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Urltest.png
 
   # CDN 节点独立成组，不参加各服务商的 Vision/XHTTP 测速竞争。
   - name: DMIT CDN
