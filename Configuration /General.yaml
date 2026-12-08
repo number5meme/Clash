@@ -184,6 +184,15 @@ proxies:
       path: "/"
       host: "raksmart-cdn.example.com"
 
+  # Hy2 示例：公网 IP + IP 证书时省略 sni；使用域名证书时填证书上的域名。
+  - name: DMIT HY2 IPv4
+    type: hysteria2
+    server: "192.0.2.10"
+    port: 443
+    password: "REPLACE_WITH_HY2_AUTH"
+    skip-cert-verify: false
+    alpn: ["h3"]
+
 # 5. 策略组
 # 没有导入节点时，空组不回落到 DIRECT。
 proxy-groups:
