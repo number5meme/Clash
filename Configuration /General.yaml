@@ -1,5 +1,5 @@
 # 魔改自用
-# Date: 2026-12-04
+# Date: 2026-12-08
 
 # 1. 基础端口设置
 port: 7890
@@ -112,6 +112,26 @@ proxies:
       mode: "auto"
       path: "/"
 
+  - name: DMIT HY2 IPv4
+    type: hysteria2
+    server: "192.0.2.10"
+    port: 443
+    password: "REPLACE_WITH_HY2_AUTH"
+    obfs: salamander
+    obfs-password: "REPLACE_WITH_SALAMANDER_PASSWORD"
+    skip-cert-verify: false
+    alpn: ["h3"]
+
+  - name: DMIT HY2 IPv6
+    type: hysteria2
+    server: "2001:db8::10"
+    port: 443
+    password: "REPLACE_WITH_HY2_AUTH"
+    obfs: salamander
+    obfs-password: "REPLACE_WITH_SALAMANDER_PASSWORD"
+    skip-cert-verify: false
+    alpn: ["h3"]
+    
   - name: DMIT CDN
     type: "vless"
     server: "dmit-edge.example.com"
@@ -166,6 +186,16 @@ proxies:
       mode: "auto"
       path: "/"
 
+  - name: RakSmart HY2
+    type: hysteria2
+    server: "192.0.2.10"
+    port: 443
+    password: "REPLACE_WITH_HY2_AUTH"
+    obfs: salamander
+    obfs-password: "REPLACE_WITH_SALAMANDER_PASSWORD"
+    skip-cert-verify: false
+    alpn: ["h3"]
+
   - name: RakSmart CDN
     type: "vless"
     server: "raksmart-edge.example.com"
@@ -183,17 +213,6 @@ proxies:
       mode: "packet-up"
       path: "/"
       host: "raksmart-cdn.example.com"
-
-  # Hy2 示例：公网 IP + IP 证书时省略 sni；使用域名证书时填证书上的域名。
-  - name: DMIT HY2 IPv4
-    type: hysteria2
-    server: "192.0.2.10"
-    port: 443
-    password: "REPLACE_WITH_HY2_AUTH"
-    obfs: salamander
-    obfs-password: "REPLACE_WITH_SALAMANDER_PASSWORD"
-    skip-cert-verify: false
-    alpn: ["h3"]
 
 # 5. 策略组
 # 没有导入节点时，空组不回落到 DIRECT。
