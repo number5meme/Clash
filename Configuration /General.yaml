@@ -190,6 +190,8 @@ proxies:
     server: "192.0.2.10"
     port: 443
     password: "REPLACE_WITH_HY2_AUTH"
+    obfs: salamander
+    obfs-password: "REPLACE_WITH_SALAMANDER_PASSWORD"
     skip-cert-verify: false
     alpn: ["h3"]
 
