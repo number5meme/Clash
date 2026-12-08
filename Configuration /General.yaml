@@ -224,9 +224,8 @@ proxy-groups:
 
   - name: Manual
     type: select
-    proxies:
-      - DMIT Vision IPv4
-      - RakSmart Vision
+    include-all-proxies: true
+    empty-fallback: REJECT
     icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Manual.png
 
   - name: Auto
